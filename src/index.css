@@ -62,22 +62,12 @@ button:focus-visible {
 li[data-task-item] {
   list-style: none;
   position: relative;
-  padding-left: 1.5em;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-li[data-task-item]::before {
-  content: "☐";
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-li[data-task-done="true"]::before {
-  content: "☑";
-  color: green;
-}
-
-li[data-task-done="true"] {
-  opacity: 0.6;
-  text-decoration: line-through;
+.task-text {
+  flex: 1;
 }
