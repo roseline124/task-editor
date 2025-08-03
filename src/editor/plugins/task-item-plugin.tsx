@@ -5,36 +5,34 @@ export const TaskItemPlugin = new Plugin({
   props: {
     handleDOMEvents: {
       click(view, event) {
-        if ((event.target as HTMLInputElement).type !== "checkbox") {
+        const target = event.target as HTMLInputElement;
+
+        // 체크박스가 아니면 무시
+        if (target.type !== "checkbox") {
           return false;
         }
 
-        const { state } = view;
-        const { selection } = state;
-        const { $from } = selection;
-        const node = $from.parent;
+        // 체크박스 위치 기준으로 정확한 문서 내 offset 구함
+        const pos = view.posAtDOM(target, 0);
+        if (pos === null) return false;
+
+        const resolvedPos = view.state.doc.resolve(pos);
+        const node = resolvedPos.node(resolvedPos.depth);
 
         if (node?.type.name === "task-item") {
-          const startPos = $from.start($from.depth);
-          const endPos = $from.end($from.depth);
+          const nodePos = resolvedPos.before(resolvedPos.depth); // task-item 시작 위치
+          const startPos = nodePos + 1; // text 시작
+          const endPos = nodePos + node.nodeSize - 1; // text 끝
           const isDone = node.attrs.done;
 
-          // 체크박스 상태 토글
-          const tr = view.state.tr.setNodeMarkup(
-            $from.before($from.depth),
-            undefined,
-            {
-              ...node.attrs,
-              done: !isDone,
-            }
-          );
+          const tr = view.state.tr.setNodeMarkup(nodePos, undefined, {
+            ...node.attrs,
+            done: !isDone,
+          });
 
-          // done 상태에 따라 line-through mark 토글
           if (!isDone) {
-            // 완료 상태로 변경: line-through mark 추가
             tr.addMark(startPos, endPos, lineThroughMark);
           } else {
-            // 미완료 상태로 변경: line-through mark 제거
             tr.removeMark(startPos, endPos, lineThroughMark);
           }
 
