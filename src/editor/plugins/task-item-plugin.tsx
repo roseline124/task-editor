@@ -4,6 +4,15 @@ import { lineThroughMark } from "../schema";
 export const TaskItemPlugin = new Plugin({
   props: {
     handleDOMEvents: {
+      /**
+       *  as-is
+       *  view.state.selection은 현재 커서 위치 기준이기 때문에,
+       *  클릭한 체크박스가 아니라 커서가 있는 다른 task-item의 상태를 조작하게 됨.
+       *  그 결과, 클릭한 checkbox와 전혀 다른 item에 done 속성이나 mark가 적용됨.
+       *
+       *  to-be
+       *  클릭한 event.target이 위치한 정확한 문서 내 좌표를 얻기 위해 view.posAtDOM()을 사용
+       */
       click(view, event) {
         const target = event.target as HTMLInputElement;
 
