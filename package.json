@@ -11,6 +11,10 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",
+    "@tiptap/core": "^3.0.9",
+    "@tiptap/pm": "^3.0.9",
+    "@tiptap/react": "^3.0.9",
+    "@tiptap/starter-kit": "^3.0.9",
     "prosemirror-keymap": "^1.2.3",
     "prosemirror-model": "^1.25.2",
     "prosemirror-schema-basic": "^1.2.4",
